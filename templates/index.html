@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IP Fraud Check</title>
+<meta name="description" content="Daily validation of fraud destination IPs against the blocklist and Scamalytics.">
+<link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+<svg class="visually-hidden" aria-hidden="true" focusable="false">
+  <filter id="press-ink" x="-5%" y="-25%" width="110%" height="150%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="noise"/>
+    <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3.4 2.3" result="mask"/>
+    <feComposite in="SourceGraphic" in2="mask" operator="in" result="inked"/>
+    <feOffset in="SourceAlpha" dx="1.2" dy="1.2" result="shifted"/>
+    <feComposite in="SourceAlpha" in2="shifted" operator="out" result="wall"/>
+    <feComponentTransfer in="wall" result="shade"><feFuncA type="linear" slope="0.7"/></feComponentTransfer>
+    <feMerge><feMergeNode in="inked"/><feMergeNode in="shade"/></feMerge>
+  </filter>
+</svg>
+<header class="bar">
+  <div class="container bar__inner">
+    <h1>IP Fraud Check</h1>
+    <label class="bar__day">Day
+      <select class="input" id="day" aria-label="Day"></select>
+    </label>
+    <button class="btn btn--ink" type="button" id="open-upload" aria-expanded="false" aria-controls="upload">Upload data</button>
+    <span class="bar__spacer"></span>
+    <button class="account" type="button" popovertarget="account-menu" aria-label="Account">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 19.5c1.3-3.4 4-5.1 7.2-5.1s5.9 1.7 7.2 5.1"/></svg>
+    </button>
+    <div class="account-menu" id="account-menu" popover>
+      <p class="account-menu__who">Signed in as <strong>admin</strong></p>
+      <button class="account-menu__item" type="button" id="open-settings" aria-expanded="false" aria-controls="settings">Change password</button>
+      <form method="post" action="/logout"><button class="account-menu__item" type="submit">Sign out</button></form>
+    </div>
+  </div>
+</header>
+
+<section class="drawer" id="upload" hidden>
+  <div class="container drawer__inner">
+    <h2>Upload data</h2>
+    <p>The date is read from the test data file name. Uploading a day again replaces it and keeps the verdicts you already gave.</p>
+    <form class="drawer__form" id="upload-form">
+      <label class="field">Test data
+        <input class="input" type="file" name="testdata" accept=".csv,text/csv" required>
+        <small>testdatafilter&lt;date&gt;.csv</small>
+      </label>
+      <label class="field">Blocklist
+        <input class="input" type="file" name="blocklist" accept=".csv,text/csv" required>
+        <small>blocklist-&lt;date&gt;.csv</small>
+      </label>
+      <label class="field">Date
+        <input class="input" type="date" name="check_date">
+        <small>Leave empty to use the file name</small>
+      </label>
+      <button class="btn btn--ink" type="submit">Upload and check</button>
+    </form>
+    <p class="msg" id="upload-msg" role="status"></p>
+  </div>
+</section>
+
+<section class="drawer" id="settings" hidden>
+  <div class="container drawer__inner">
+    <h2>Change password</h2>
+    <form class="drawer__form drawer__form--pw" id="pw-form" novalidate>
+      <label class="field">Current password
+        <input class="input" type="password" name="current" autocomplete="current-password" required>
+        <small></small>
+      </label>
+      <label class="field">New password
+        <input class="input" type="password" name="new" autocomplete="new-password" minlength="10" required>
+        <small>At least 10 characters</small>
+      </label>
+      <label class="field">Repeat new password
+        <input class="input" type="password" name="repeat" autocomplete="new-password" required>
+        <small></small>
+      </label>
+      <button class="btn btn--ink" type="submit">Save password</button>
+    </form>
+    <p class="msg" id="pw-msg" role="status"></p>
+  </div>
+</section>
+
+<main class="container">
+  <div class="tally" id="tally" aria-label="Day summary"></div>
+
+  <div class="tools">
+    <label class="field field--search">Search
+      <input class="input" type="search" id="q" placeholder="IP, hostname, domain, ISP, country" autocomplete="off">
+    </label>
+    <div class="field">Verdict
+      <div class="groove" role="group" aria-label="Verdict" id="verdict-filter">
+        <button type="button" data-v="awaiting">Awaiting</button>
+        <button type="button" data-v="whitelist">Whitelisted</button>
+        <button type="button" data-v="listed">On blocklist</button>
+        <button type="button" data-v="">All</button>
+      </div>
+    </div>
+    <label class="field">Risk
+      <select class="input" id="risk">
+        <option value="">Any</option>
+        <option>very high</option><option>high</option><option>medium</option><option>low</option><option>error</option>
+      </select>
+    </label>
+    <div class="tools__end">
+      <a class="btn" id="export" href="/export">Export view</a>
+      <a class="btn" id="export-white" href="/export?format=whitelist">Export whitelist</a>
+    </div>
+  </div>
+
+  <div class="keys" aria-label="Keyboard shortcuts">
+    <span><kbd>J</kbd><kbd>K</kbd> next, previous</span>
+    <span><kbd>W</kbd> whitelist</span>
+    <span><kbd>U</kbd> clear verdict</span>
+    <span><kbd>R</kbd> reason</span>
+    <span><kbd>X</kbd> select</span>
+    <span><kbd>/</kbd> search</span>
+  </div>
+  <p class="msg" id="live" role="status" aria-live="polite"></p>
+
+  <div class="bulk" id="bulk" hidden>
+    <span id="bulk-count"></span>
+    <button class="btn btn--sm" type="button" data-bulk="whitelist">Whitelist selected</button>
+    <button class="btn btn--sm" type="button" data-bulk="">Clear verdict</button>
+    <button class="btn btn--text" type="button" id="bulk-clear">Deselect</button>
+  </div>
+
+  <div class="table-wrap">
+    <table class="grid" id="grid">
+      <thead><tr>
+        <th scope="col" class="col-sel"><input type="checkbox" id="select-all" aria-label="Select all rows on this page"></th>
+        <th scope="col" data-sort="blockedaddr" class="col-ip">IP:Port</th>
+        <th scope="col" data-sort="check_date" class="col-day">Day</th>
+        <th scope="col" data-sort="risk">Risk</th>
+        <th scope="col" data-sort="score">Score</th>
+        <th scope="col" data-sort="proxies">Proxies</th>
+        <th scope="col" data-sort="isp">ISP</th>
+        <th scope="col" data-sort="org">Organization</th>
+        <th scope="col" data-sort="country">Country</th>
+        <th scope="col" data-sort="svr_hostname">Seen hostname</th>
+        <th scope="col" data-sort="hostname">Scamalytics hostname</th>
+        <th scope="col" data-sort="dest_owner">Dest. owner</th>
+        <th scope="col" data-sort="fraud">Fraud</th>
+        <th scope="col" data-sort="service">Service</th>
+        <th scope="col" data-sort="snaptime">Snaptime</th>
+        <th scope="col" data-sort="verdict_at">Verdict given</th>
+        <th scope="col" data-sort="abuse_score">AbuseIPDB</th>
+        <th scope="col" data-sort="usage_type">Usage type</th>
+        <th scope="col" data-sort="abuse_domain">Domain</th>
+        <th scope="col" data-sort="shodan_hostnames">Shodan hostnames</th>
+        <th scope="col" data-sort="otx_count">OTX passive DNS</th>
+        <th scope="col" data-sort="st_match">SecurityTrails</th>
+        <th scope="col" data-sort="verdict" class="col-verdict">Verdict</th>
+        <th scope="col" data-sort="reason" class="col-reason">Reason</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <nav class="pager" aria-label="Pages">
+    <span id="range" class="fig"></span>
+    <label class="bar__day">Rows
+      <select class="input" id="size"><option>50</option><option>100</option><option>250</option></select>
+    </label>
+    <div class="pager__end">
+      <button class="btn" type="button" id="prev">Previous</button>
+      <button class="btn" type="button" id="next">Next</button>
+    </div>
+  </nav>
+</main>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

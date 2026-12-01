@@ -1,0 +1,11 @@
+# API keys: copy .env.example to .env on the server
+.env
+# the SQLite database and daily uploads hold real traffic data
+data/
+*.csv
+*.db
+__pycache__/
+*.pyc
+# design-review screenshots may show real IPs
+.impeccable/review/
+.hallmark/

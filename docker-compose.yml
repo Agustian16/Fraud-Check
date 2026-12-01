@@ -1,0 +1,12 @@
+services:
+  ipcheck:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data
+    environment:
+      WORKERS: "4"   # parallel Scamalytics requests, same as checkip4.sh default
+      ADMIN_PASSWORD: "P@ssw0rd123#!"   # first-run password for user admin; change it in the app afterwards
+    env_file: .env   # ABUSEIPDB_KEY, SECURITYTRAILS_KEY
+    restart: unless-stopped

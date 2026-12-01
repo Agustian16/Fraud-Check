@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in to Fraud Threat Analytic - IP Fraud Check</title>
+<meta name="description" content="Sign in to validate today’s fraud destination IPs.">
+<link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+<main class="login">
+  <form class="sheet" method="post" novalidate>
+    <h1>Fraud Threat Analytic&nbsp;- IP Fraud Check</h1>
+    <p>Sign in to validate today’s destination IPs.</p>
+    <label class="field">Username
+      <input class="input" name="username" autocomplete="username" required value="{{ username }}" {% if not username %}autofocus{% endif %}>
+    </label>
+    <label class="field">Password
+      <input class="input" name="password" type="password" autocomplete="current-password" required {% if username %}autofocus{% endif %}
+             {% if error %}aria-invalid="true" aria-describedby="login-error"{% endif %}>
+    </label>
+    <p class="msg {% if error %}is-error{% endif %}" id="login-error" role="alert">{{ error or '' }}</p>
+    <button class="btn btn--ink" type="submit">Sign in</button>
+  </form>
+</main>
+</body>
+</html>

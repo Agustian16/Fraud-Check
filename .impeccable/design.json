@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T00:00:00Z",
+  "title": "Design System: IP Fraud Check",
+  "extensions": {
+    "colorMeta": {
+      "board": { "role": "primary", "displayName": "Ink Board", "canonical": "oklch(22% 0.011 40)", "tonalRamp": ["oklch(15% 0.011 40)", "oklch(22% 0.011 40)", "oklch(32% 0.011 40)", "oklch(44% 0.011 40)", "oklch(56% 0.011 40)", "oklch(68% 0.011 40)", "oklch(82% 0.011 40)", "oklch(95% 0.011 40)"] },
+      "board-type": { "role": "primary", "displayName": "Board Type", "canonical": "oklch(96.5% 0.006 70)" },
+      "paid-coral": { "role": "secondary", "displayName": "Paid Coral", "canonical": "oklch(55.5% 0.15 33)", "tonalRamp": ["oklch(15% 0.15 33)", "oklch(25% 0.15 33)", "oklch(35% 0.15 33)", "oklch(45% 0.15 33)", "oklch(55.5% 0.15 33)", "oklch(66% 0.13 33)", "oklch(80% 0.08 33)", "oklch(95% 0.025 33)"] },
+      "underline-coral": { "role": "secondary", "displayName": "Underline Coral", "canonical": "oklch(54% 0.165 29)" },
+      "focus-coral": { "role": "secondary", "displayName": "Focus Coral", "canonical": "oklch(54% 0.17 30)" },
+      "caret-coral": { "role": "secondary", "displayName": "Caret Coral", "canonical": "oklch(74% 0.125 30)" },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "oklch(97% 0.006 55)", "tonalRamp": ["oklch(15% 0.006 55)", "oklch(25% 0.006 55)", "oklch(37% 0.006 55)", "oklch(50% 0.006 55)", "oklch(63% 0.006 55)", "oklch(76% 0.006 55)", "oklch(87% 0.006 55)", "oklch(97% 0.006 55)"] },
+      "paper-2": { "role": "neutral", "displayName": "Paper 2", "canonical": "oklch(94.5% 0.007 55)" },
+      "paper-3": { "role": "neutral", "displayName": "Paper 3", "canonical": "oklch(91.5% 0.009 55)" },
+      "cotton": { "role": "neutral", "displayName": "Cotton Stock", "canonical": "oklch(98.8% 0.0045 80)" },
+      "desk": { "role": "neutral", "displayName": "Felt Desk", "canonical": "oklch(94.3% 0.008 64)" },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "oklch(21% 0.012 38)" },
+      "ink-2": { "role": "neutral", "displayName": "Ink 2", "canonical": "oklch(29% 0.013 40)" },
+      "muted": { "role": "neutral", "displayName": "Muted", "canonical": "oklch(47% 0.013 45)" },
+      "print": { "role": "neutral", "displayName": "Print", "canonical": "oklch(23% 0.012 38)" },
+      "rule": { "role": "neutral", "displayName": "Rule", "canonical": "oklch(87% 0.009 55)" },
+      "rule-2": { "role": "neutral", "displayName": "Rule 2", "canonical": "oklch(81% 0.011 55)" },
+      "error": { "role": "neutral", "displayName": "Error", "canonical": "oklch(52% 0.19 27)" },
+      "success": { "role": "neutral", "displayName": "Success", "canonical": "oklch(50% 0.12 150)" }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Headline", "purpose": "Sign-in sheet title; top-bar product name at 1.2rem." },
+      "title": { "displayName": "Title", "purpose": "Drawer and state headings." },
+      "body": { "displayName": "Body", "purpose": "Table cells, controls, field labels (500), drawer copy." },
+      "label": { "displayName": "Label", "purpose": "Tally notes, key legend, keycaps." },
+      "figure-lead": { "displayName": "Figure Lead", "purpose": "The Awaiting verdict count only." },
+      "figure": { "displayName": "Figure", "purpose": "Other tally counts; 1.728rem at 60rem and below." },
+      "figure-row": { "displayName": "Figure Row", "purpose": "IP:Port and scores in the table." }
+    },
+    "shadows": [
+      { "name": "edge-stock", "value": "inset 0 1px 0 oklch(100% 0.005 80 / 0.9), inset 0 -1px 0 oklch(32% 0.03 50 / 0.07), 0 0 0 0.5px oklch(32% 0.03 50 / 0.22), 0 1px 0 oklch(32% 0.03 50 / 0.12)", "purpose": "Lit top edge, shaded lip and hairline ring on every cotton surface." },
+      { "name": "cast-stock", "value": "6px 5px 10px -6px oklch(32% 0.03 50 / 0.3)", "purpose": "Resting cast of stock, falling right and down." },
+      { "name": "cast-stock-lift", "value": "12px 10px 18px -8px oklch(32% 0.03 50 / 0.3)", "purpose": "Stock on hover; the sign-in sheet." },
+      { "name": "press-groove", "value": "inset 1px 1.5px 2px oklch(32% 0.03 50 / 0.16), inset -1px -1px 0 oklch(100% 0.005 80 / 0.9), 0 0 0 0.5px oklch(32% 0.03 50 / 0.2)", "purpose": "Recessed well: groove track and open-disclosure buttons." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "All state transitions and the tag press." },
+      { "name": "dur-micro", "value": "120ms", "purpose": "Row, tally and groove colour changes." },
+      { "name": "dur-short", "value": "220ms", "purpose": "Stock lift/sink, chevron rotation." },
+      { "name": "dur-long", "value": "420ms", "purpose": "Verdict tag press-in (scale 1.08 to 1, 40% to 100% opacity, at -2deg)." },
+      { "name": "reduced-motion", "value": "durations collapse to 0.01ms", "purpose": "prefers-reduced-motion: reduce." }
+    ],
+    "breakpoints": [
+      { "name": "md", "value": "60rem", "purpose": "Gutter 16px, tally 3-up, 44px controls, key legend hidden, table scrolls." },
+      { "name": "sm", "value": "40rem", "purpose": "Tally 2-up, optional columns hidden, groove wraps, exports full width." }
+    ],
+    "textures": [
+      { "name": "tex-cotton", "value": "url(cotton.svg)", "purpose": "Generated feTurbulence fibre under every cotton surface. Authored in-repo, no external source." },
+      { "name": "tex-desk", "value": "url(felt.svg)", "purpose": "Generated feTurbulence felt under drawers and the sign-in page. Authored in-repo, no external source." },
+      { "name": "press-ink", "value": "inline SVG filter #press-ink (fractalNoise 0.85, 2 octaves, alpha mask, 1.2px offset)", "purpose": "Pressed-ink verdict word on tags." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Stock Button",
+      "kind": "button",
+      "refersTo": "button-stock",
+      "description": "Default cotton card control; lifts on hover, sinks on press.",
+      "html": "<button class=\"ds-btn\">Export view</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--space-md); border: 0; border-radius: var(--radius-stock); font-weight: 500; font-size: var(--text-sm); white-space: nowrap; cursor: pointer; background-color: var(--color-cotton); background-image: var(--tex-cotton); color: var(--color-print); text-shadow: 0.5px 0.75px 0 var(--color-cotton); box-shadow: var(--edge-stock), var(--cast-stock); transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); } .ds-btn:hover { transform: translateY(-1px); box-shadow: var(--edge-stock), var(--cast-stock-lift); } .ds-btn:active { transform: translateY(1px); box-shadow: var(--edge-stock); } .ds-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }"
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "The single filled primary per view, on the ink board.",
+      "html": "<button class=\"ds-btn-ink\">Upload day</button>",
+      "css": ".ds-btn-ink { display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--space-md); border: 0; border-radius: var(--radius-stock); font-weight: 500; font-size: var(--text-sm); white-space: nowrap; cursor: pointer; background: var(--color-board); color: var(--color-board-type); text-shadow: 0 -0.75px 0 var(--color-ink); box-shadow: var(--cast-stock); transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); } .ds-btn-ink:hover { transform: translateY(-1px); box-shadow: var(--cast-stock-lift); } .ds-btn-ink:active { transform: translateY(1px); box-shadow: none; } .ds-btn-ink:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Button",
+      "kind": "button",
+      "refersTo": "button-text",
+      "description": "Unstocked control; underline turns coral on hover.",
+      "html": "<button class=\"ds-btn-text\">Sign out</button>",
+      "css": ".ds-btn-text { background: none; border: 0; cursor: pointer; padding: 0 var(--space-xs); font-weight: 500; font-size: var(--text-sm); color: var(--color-ink-2); text-decoration: underline; text-decoration-color: var(--color-rule-2); text-underline-offset: 0.2em; } .ds-btn-text:hover { text-decoration-color: var(--color-accent-2); } .ds-btn-text:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Cotton field with muted border; coral focus outline.",
+      "html": "<label class=\"ds-field\">Search<input class=\"ds-input\" placeholder=\"IP, hostname, ISP, country\"></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: var(--space-2xs); font-size: var(--text-sm); font-weight: 500; color: var(--color-ink-2); } .ds-input { font: inherit; font-weight: 400; min-height: 36px; padding: 0 var(--space-sm); border: 1px solid var(--color-muted); border-radius: var(--radius-input); background: var(--color-cotton); color: var(--color-ink); } .ds-input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -1px; } .ds-input[aria-invalid=\"true\"] { border-color: var(--color-error); }"
+    },
+    {
+      "name": "Verdict Groove",
+      "kind": "chip",
+      "refersTo": "groove",
+      "description": "Recessed segmented filter; the pressed option rises as stock.",
+      "html": "<div class=\"ds-groove\" role=\"group\"><button aria-pressed=\"true\">Awaiting</button><button aria-pressed=\"false\">Blocked</button><button aria-pressed=\"false\">Whitelisted</button><button aria-pressed=\"false\">All</button></div>",
+      "css": ".ds-groove { display: inline-flex; padding: var(--space-2xs); gap: var(--space-3xs); border-radius: 12px; background: var(--color-paper-2); box-shadow: var(--press-groove); } .ds-groove button { font: inherit; min-height: 30px; padding: 0 var(--space-sm); border: 0; border-radius: var(--radius-stock); background: none; cursor: pointer; font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); } .ds-groove button:hover { color: var(--color-ink); } .ds-groove button[aria-pressed=\"true\"] { background: var(--color-cotton); color: var(--color-ink); box-shadow: var(--edge-stock), var(--cast-stock); } .ds-groove button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }"
+    },
+    {
+      "name": "Tally Strip",
+      "kind": "custom",
+      "refersTo": "figure-lead",
+      "description": "One ruled line of mono figures; the awaiting count leads; cells filter.",
+      "html": "<div class=\"ds-tally\"><button class=\"ds-tally-cell\" aria-pressed=\"true\"><span class=\"ds-fig ds-lead\">153</span><span class=\"ds-tally-label\">Awaiting verdict</span></button><button class=\"ds-tally-cell\"><span class=\"ds-fig ds-block\">2</span><span class=\"ds-tally-label\">Blocked</span></button><button class=\"ds-tally-cell\"><span class=\"ds-fig\">2</span><span class=\"ds-tally-label\">Whitelisted</span></button></div>",
+      "css": ".ds-tally { display: grid; grid-template-columns: minmax(0, 1.8fr) repeat(2, minmax(0, 1fr)); border-bottom: 1px solid var(--color-rule); } .ds-tally-cell { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3xs); padding: var(--space-sm) var(--space-md) var(--space-md); border: 0; border-left: 1px solid var(--color-rule); background: none; font: inherit; color: var(--color-ink); text-align: left; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out); } .ds-tally-cell:first-child { border-left: 0; padding-left: 0; } .ds-tally-cell:hover { background: var(--color-paper-2); } .ds-fig { font-family: var(--font-outlier); font-variant-numeric: tabular-nums; font-size: var(--text-3xl); line-height: 1.1; } .ds-lead { font-weight: 600; font-size: calc(var(--text-3xl) * 1.45); } .ds-block { color: var(--color-paid); } .ds-tally-label { font-size: var(--text-sm); color: var(--color-muted); white-space: nowrap; } .ds-tally-cell[aria-pressed=\"true\"] .ds-tally-label { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent-2); text-underline-offset: 0.25em; }"
+    },
+    {
+      "name": "Verdict Tag",
+      "kind": "custom",
+      "refersTo": "verdict-tag-block",
+      "description": "Signature: hung cotton tag with eyelet and string, verdict pressed in. Requires the inline #press-ink SVG filter on the page for the ink texture; renders as plain ink without it.",
+      "html": "<span class=\"ds-tag ds-tag--block\"><span class=\"ds-tag-ink\">Blocked</span></span> <span class=\"ds-tag ds-tag--white\"><span class=\"ds-tag-ink\">Whitelisted</span></span>",
+      "css": ".ds-tag { position: relative; display: inline-flex; align-items: center; min-height: 32px; min-width: 7.5rem; margin-left: var(--space-sm); padding: 0 var(--space-md) 0 var(--space-lg); border-radius: 4px var(--radius-stock) var(--radius-stock) 4px; background-color: var(--color-cotton); background-image: var(--tex-cotton); box-shadow: var(--edge-stock), var(--cast-stock); font-weight: 600; font-size: var(--text-md); transform: rotate(-2deg); } .ds-tag::before { content: \"\"; position: absolute; left: var(--space-xs); top: calc(50% - var(--space-2xs)); width: var(--space-xs); height: var(--space-xs); border-radius: 50%; background: var(--color-paper); box-shadow: inset 1px 1px 1px oklch(var(--shade) / 0.35), 0 0 0 1.5px var(--color-rule-2); } .ds-tag::after { content: \"\"; position: absolute; right: calc(100% - var(--space-xs) - 4px); top: calc(50% - 1px); width: var(--space-md); height: 1px; background: var(--color-rule-2); transform: rotate(-14deg); transform-origin: right center; } .ds-tag-ink { filter: url(#press-ink); letter-spacing: 0.01em; } .ds-tag--block { color: var(--color-paid); } .ds-tag--white { color: var(--color-print); }"
+    },
+    {
+      "name": "Keycap",
+      "kind": "custom",
+      "refersTo": "label",
+      "description": "Inline key in the keyboard legend.",
+      "html": "<span class=\"ds-keys\"><kbd class=\"ds-kbd\">B</kbd> block <kbd class=\"ds-kbd\">W</kbd> whitelist</span>",
+      "css": ".ds-keys { font-size: var(--text-xs); color: var(--color-muted); } .ds-kbd { font-family: var(--font-outlier); font-size: var(--text-xs); padding: var(--space-3xs) var(--space-xs); border-radius: var(--radius-input); background: var(--color-cotton); box-shadow: var(--edge-stock); color: var(--color-ink-2); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Inspection Line",
+    "overview": "The day is a lot on an inspection bench. Every IP:Port is an item with its reading, and the analyst's work is to hang a verdict tag on it. The material is warm grey paper for the ground, cotton card stock for anything you can press, and one ink board for the single primary action. Light comes from the upper left: stock carries a lit top edge and casts a soft shadow down and to the right. Nothing glows, nothing is glass, and there is no decorative chrome around numbers.\n\nDensity is high and calm. The tally is one ruled line of large mono figures, with the awaiting count leading at a wider column and a larger size. Under it sit the filter row and a full-bleed table of 44px rows. Risk is the one place colour grades a value (owner's request): a tinted pill per level. Coral is the house ink, but it is spent sparingly: on the settled Blocked state, on focus rings, and on the underline of a selected or hovered text control.\n\nThe signature is the verdict tag. It is a small cotton tag with a punched eyelet and a string, hung at a slight tilt, with the verdict word pressed into the stock through an ink filter. Each row's tag slot holds two small stock buttons until a verdict is given. Once one is given, the tag presses in.",
+    "keyCharacteristics": [
+      "Warm grey paper ground, cotton stock controls lit from the upper left with a cast falling right and down.",
+      "One filled primary per screen, on the ink board.",
+      "Coral is reserved for Blocked, focus, and active underlines.",
+      "Figures are set in mono with tabular numerals. Readings are graded by weight, not hue.",
+      "Hung verdict tags with eyelet, string and pressed ink. They are the one ornament, and they carry data.",
+      "Keyboard-first: J/K move, B/W tag, U clears, X selects, `/` searches, with a visible key legend on desktop."
+    ],
+    "rules": [
+      { "name": "The Spent Coral Rule", "body": "Coral means a settled Block, focus, or an active underline. It never fills a button, never grades risk, and never decorates.", "section": "colors" },
+      { "name": "The One Board Rule", "body": "One ink-board control per view. Every other control is cotton stock or a text control.", "section": "colors" },
+      { "name": "The Mono Figure Rule", "body": "Every count, score and address is set in the figure face with tabular numerals. Words never are.", "section": "typography" },
+      { "name": "The Risk Pill Rule", "body": "Risk shows as a pill tinted 12-13% of its own colour on paper: very high red, high orange, medium ochre, low green, lookup failed as a muted outline; 4.5:1 on its pill; 60% opacity on decided rows.", "section": "typography" },
+      { "name": "The Upper-Left Light Rule", "body": "All casts fall right and down, and all lit edges are on top and left. A shadow is never centred, never coloured, and never hard-edged.", "section": "elevation" },
+      { "name": "The Pressed-Is-Selected Rule", "body": "Pressing stock into the groove means selection or open state. Lifting it means it can be pressed.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do lay every cotton surface over the cotton fibre texture and every desk surface over the felt texture. Both textures are generated SVG noise in the repo.",
+      "Do cast stock shadows to the lower right with the stock tokens, and lift on hover by 1px.",
+      "Do set every figure in the mono figure face with tabular numerals.",
+      "Do grade risk with the four risk pills (red, orange, ochre, green); keep coral for the Blocked tag only.",
+      "Do keep one ink-board primary per view and make everything else stock or text.",
+      "Do keep every action reachable by keyboard and show the key legend on desktop.",
+      "Do raise controls to 44px at 60rem and below."
+    ],
+    "donts": [
+      "Don't spend coral on anything but a settled Block, focus, or an active underline. It must never be a fill, a risk grade or decoration.",
+      "Don't wrap figures in cards or KPI tiles. The tally is one ruled line.",
+      "Don't hang a tag on something the analyst did not decide. Pre-listed items get the flat outlined label.",
+      "Don't use centred, coloured or hard-offset shadows. Light comes from the upper left."
+    ]
+  }
+}

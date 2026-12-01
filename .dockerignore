@@ -1,0 +1,9 @@
+data
+*.csv
+__pycache__
+.hallmark
+.impeccable
+design-system
+*.md
+test_app.py
+.env
